@@ -32,7 +32,7 @@ export function renderTrack(host, record, threshold, select) {
   add("line",{x1:left,x2:right,y1:162,y2:162,class:"axis"});
   record.regions.forEach((r,i) => {
     const rect=add("rect",{x:x(r.start),y:146,width:Math.max(1,x(r.end)-x(r.start)),height:12,class:"region","data-region":i});
-    rect.append(svgNode("title",{},`${r.start}–${r.end} · ${r.length} bp · mean ${r.score_mean} · max ${r.score_max} · ${r.n_windows} hit windows`));
+    rect.append(svgNode("title",{},`${r.start}–${r.end} · ${r.length} bp · mean ${r.score_mean.toFixed(6)} · max ${r.score_max.toFixed(6)} · ${r.n_windows} hit windows`));
     rect.addEventListener("click",()=>select(i));
   });
   const rough = record.length / Math.max(2,Math.floor(plot/95));

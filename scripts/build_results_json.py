@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from app.settings import PARAMETERS
 
 FIX = ROOT / "tests/fixtures"
-MODELS = {"Neural": "Neural8_regions.csv", "Compact": "CompactLightGBM_shared_regions.csv"}
+MODELS = {"Neural8": "Neural8_regions.csv", "Compact LightGBM": "CompactLightGBM_shared_regions.csv"}
 CHROMS = ("chr19", "chr20", "chr21", "chr22")
 CUTOFFS = (0.0, 0.10, 0.25, 0.50, 0.75)
 BINS = ("<250", "250–349", "350–499", "500–999", "≥1000")
@@ -106,42 +106,53 @@ def evaluate(filename, truth):
             out["chromosomes"]["Strict" if cutoff else "Loose"] = per_chrom
         if cutoff == 0:
             loose = chosen
-    errors = np.array([(predictions[i][1]-truth[j][1], predictions[i][2]-truth[j][2]) for i,j in loose])
-    within = int((np.abs(errors) <= 100).all(axis=1).sum())
-    out["boundary"] = dict(pairs=len(loose), signed=np.median(errors,axis=0).tolist(),
-                           absolute=np.median(np.abs(errors),axis=0).tolist(), within=within,
-                           pair_percent=100*within/len(loose), all_percent=100*within/m)
-    matched = {rid for _,rid in loose}
+    errors = {rid: (predictions[pid][1] - truth[rid][1], predictions[pid][2] - truth[rid][2])
+              for pid, rid in loose}
+    return out, errors
+
+
+def boundary(errors):
+    values = np.asarray(list(errors.values()))
+    absolute = np.abs(values)
+    joint = absolute.max(axis=1)
+    return dict(pairs=len(values), signed=np.median(values, axis=0).tolist(),
+                absolute=np.median(absolute, axis=0).tolist(),
+                quantiles=np.percentile(absolute, [25, 75, 90], axis=0).tolist(),
+                within={str(bp): int((joint <= bp).sum()) for bp in (25, 50, 100, 200)})
+
+
+def neural_diagnostics(truth, errors):
     bins = defaultdict(list)
-    for i, (_,a,b) in enumerate(truth):
-        bins[BINS[bisect_right((250,350,500,1000), b-a)]].append(i)
-    out["length"] = [dict(label=key,islands=len(bins[key]),recovered=len(matched.intersection(bins[key])),
-                          recall=len(matched.intersection(bins[key]))/len(bins[key])) for key in BINS]
+    for i, (_, a, b) in enumerate(truth):
+        bins[BINS[bisect_right((250, 350, 500, 1000), b-a)]].append(i)
+    lengths = []
+    for label in BINS:
+        total = len(bins[label])
+        recovered = sum(i in errors for i in bins[label])
+        lengths.append(dict(label=label, islands=total, recovered=recovered, recall=recovered/total))
     edges = np.arange(-300, 301, 10)
-    hist = dict(edges=edges.tolist(), start=np.histogram(errors[:,0],bins=edges)[0].tolist(),
-                end=np.histogram(errors[:,1],bins=edges)[0].tolist())
-    return out,hist
-
-
-def plain(value):
-    if isinstance(value, dict):
-        if "table" in value and "value" in value:
-            return value["value"]
-        return {k:plain(v) for k,v in value.items()}
-    if isinstance(value, list):
-        return [plain(v) for v in value]
-    return value
+    start, end = np.asarray(list(errors.values())).T
+    hist = dict(edges=edges.tolist(), start=np.histogram(start, bins=edges)[0].tolist(),
+                end=np.histogram(end, bins=edges)[0].tolist())
+    return lengths, hist
 
 
 def build():
-    tables = plain(json.loads((FIX / "paper_numbers.json").read_text(encoding="utf-8")))
+    tables = json.loads((FIX / "paper_numbers.json").read_text(encoding="utf-8"))
     truth = load_intervals()
-    models, histograms = {}, {}
+    models, errors = {}, {}
     for name, file in MODELS.items():
-        models[name],histograms[name] = evaluate(file,truth)
-    summary = dict(tables=tables, models=models, balanced_compact=balanced(),
-                   parameters=PARAMETERS, derived_label="derived from supplied files")
-    return summary,histograms
+        models[name], errors[name] = evaluate(file, truth)
+        models[name]["boundary"] = boundary(errors[name])
+    # Pair by reference identity, not by match order or predicted coordinates.
+    common = errors["Neural8"].keys() & errors["Compact LightGBM"].keys()
+    paired = {}
+    for name, matches in errors.items():
+        stats = boundary({i: matches[i] for i in common})
+        paired[name] = {key: stats[key] for key in ("pairs", "absolute", "within")}
+    lengths, histogram = neural_diagnostics(truth, errors["Neural8"])
+    return dict(tables=tables, models=models, paired=paired, length=lengths,
+                balanced_compact=balanced(), parameters=PARAMETERS), histogram
 
 
 def main():

@@ -5,7 +5,7 @@ from .settings import MAX_AMBIGUOUS, STRIDE, WIDTH
 
 
 def encode_bases(sequence):
-    return BASE_LOOKUP[np.frombuffer(sequence.encode("ascii"), np.uint8)]
+    return BASE_LOOKUP[np.frombuffer(sequence.upper().encode("ascii"), np.uint8)]
 
 
 def window_starts(code):

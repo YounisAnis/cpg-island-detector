@@ -1,24 +1,11 @@
-// Edit project credits and source links here. Leave unknown values empty to hide them.
 export const siteConfig = {
   project: "CpG Island Detector",
   university: "GC University Lahore",
   year: "2026",
   repository: "https://github.com/YounisAnis/cpg-island-detector",
-  paperTitle: "A Machine Learning Approach to CpG Island Detection Across Entire Chromosomes",
-  paperAuthors: "",
-  paperVenue: "",
-  paperUrl: "",
-  developer: {
-    name: "Younis Anis",
-    qualification: "MS Data Science",
-    email: "younasanis6@gmail.com",
-  },
-  supervisor: {
-    name: "Dr. Muhammad Shujaat",
-    email: "shujaat@jbnu.ac.kr",
-  },
-  coSupervisor: {
-    name: "",
-    email: "",
-  },
+  paperTitle: "Chromosome-Wide Recovery and Boundary Evaluation of Human CpG Island Annotations Using Machine Learning",
+  paperAuthors: "Younis Anis, Muhammad Shujaat, Zia Ul Rehman, Muhammad Adnan Khan, Syed Qamrun Nisa and Muhammad Amir Khan",
+  developer: {name: "Younis Anis"},
+  supervisor: {name: "Muhammad Shujaat"},
+  coSupervisor: {name: "Zia Ul Rehman"},
 };

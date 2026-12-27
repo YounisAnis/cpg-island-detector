@@ -17,6 +17,8 @@ def load_model(path=MODEL_FILE):
     booster = lgb.Booster(model_file=str(path))
     if booster.num_feature() != N_FEATURES:
         raise ValueError("Compact82 model feature count mismatch")
+    if booster.num_trees() != 500:
+        raise ValueError("Unexpected Compact LightGBM tree count")
     return booster
 
 

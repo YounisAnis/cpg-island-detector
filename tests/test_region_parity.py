@@ -12,7 +12,7 @@ OFFSET = 30_000_000
 def test_t5_full_chr21_patch():
     with (FIXTURES / "chr21_30000001_35000000.fa").open() as stream:
         assert stream.readline().strip() == ">chr21:30000001-35000000"
-        sequence = "".join(line.strip() for line in stream).upper()
+        sequence = "".join(line.strip() for line in stream)
     assert len(sequence) == 5_000_000
     scan = scan_record(load_model(), Record("chr21", sequence))
     got = [r for r in scan["regions"] if r["start"] >= 400 and r["end"] <= len(sequence) - 400]
@@ -25,4 +25,4 @@ def test_t5_full_chr21_patch():
         assert actual["end"] + OFFSET == int(reference["end"])
         assert actual["n_windows"] == int(reference["n_windows"])
         for col in ("score_mean", "score_max"):
-            assert abs(actual[col] - float(reference[col])) <= 1e-5
+            assert actual[col] == float(reference[col])

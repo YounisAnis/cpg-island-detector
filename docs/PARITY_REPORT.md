@@ -1,39 +1,27 @@
-# Parity report
+# Verification report
 
-## M1: core modules
+Local checks used Python 3.13, NumPy 2.1.3, SciPy 1.16.3 and LightGBM 4.6.0. They cover the application, fixtures and selected manuscript results. They do not constitute another scientific experiment.
 
-Passed on Windows with Python 3.13.13, NumPy 2.1.3, SciPy 1.16.3 and LightGBM 4.6.0. The T1 test passed first, alone, before T2–T4. Then the whole core suite passed all 18 tests.
+## Inference
 
-| Test | Result |
+| Check | Outcome |
 | --- | --- |
-| T1 | All 51,502 model predictions matched the supplied float32 vector exactly (`np.array_equal`). Zero mismatches. |
-| T2 | At threshold 0.5: TP 25,327, TN 25,090, FP 777, FN 308. F1 0.9790, MCC 0.9580, AP 0.9978 (at the plan's precision). |
-| T3 | Row 29189 was the only window with N. It had 17 N bases, mapped to code 4. The predicted float32 score equals 0.00041279863216914237. |
-| T4 | Passed: inclusive threshold, 100 bp merge gap and split above it, centre endpoints, clipping, hit-only summaries, singletons, 150 bp minimum, partial tails, and 20/21 ambiguous bases. |
+| Classifier | Native booster bytes occur intact in the final joblib artifact. No deserialization was required for this check. |
+| Balanced test windows | All 51,502 freshly predicted float32 scores exactly matched the saved vector. The single window containing N has 17 N bases. |
+| Table 2 | Compact LightGBM at 0.5 gave 25,327 TP, 25,090 TN, 777 FP and 308 FN. F1, MCC and AP round to 0.979, 0.958 and 0.998. The Compact Brier cell stays blank as in the manuscript. |
+| Fresh dense scan | All 99,997 eligible window starts and scores in chr21 [30,000,000, 35,000,000) matched the saved scan exactly. The 47 regions at least 400 bp from the patch edges matched positions, hit counts, mean and maximum scores. |
+| Saved dense scans | Applying the web region caller to 4,032,148 stored Compact scores yielded exactly the 5,121 saved regions across chr19–22, including hit counts and scores. This check reused saved scores across the four chromosomes. |
 
-## M2: FastAPI
+## Benchmarks
 
-T7 passed all 12 API cases. A local Uvicorn socket check returned HTTP 200 for health, config and detect. After scoring, TensorFlow, pandas and scikit-learn were not loaded in the process. Starlette gave a deprecation warning for the HTTPX test client.
+The independent evaluator reconstructs overlap candidates from the reference BED and the two region CSVs. Greedy one-to-one matching runs separately at positive overlap and IoU thresholds of 0.10, 0.25, 0.50 and 0.75. Ties follow chromosome, prediction start, reference start and row identifiers. The maximum-cardinality comparison is a separate sensitivity check.
 
-## M3: chr21 end-to-end
+- Tables 2 and 3 were checked against the balanced-window summaries and validation selection. Table 3 contains the locked settings. The merge gap was fixed during selection.
+- Tables 4 and 5 and Tables S3 and S6 agree with recomputed pooled metrics for the primary models, chromosome results, macro averages, match counts and cutoff sensitivity.
+- Table 6 and Table S13 use 4,049 Neural8 and 3,955 Compact LightGBM matches. Both endpoints fell within 100 bp on 2,593 and 2,553 matches respectively. The alternate denominator is all 4,522 islands.
+- Table S14 uses 3,875 common reference islands. Tests verify counts for both populations at 25, 50, 100 and 200 bp. They also check the common-reference median absolute errors.
+- Table S8 and Figure S2 use Neural8. The histogram omits 286 start and 290 end errors outside ±300 bp. Summary calculations include the tails.
 
-T5 passed. The full 5,000,000-base hg38 patch was scanned through the core pipeline. All 47 interior intervals matched the named Compact CSV in genomic start, end and hit-window count. Mean and max model score differences for each interval were within 1e-5.
+## Application
 
-## M4: Detect page
-
-Chrome ran all four real examples against local Uvicorn. The positive and negative 200 bp windows gave zero regions, the 100 kb example gave one, and the 500 kb example gave two. Counts matched examples.json. These were also verified: file upload, multi-record selection, sorting, row-to-track highlighting, CSV/BED/JSON downloads, input error display, and the "waking" banner with Run disabled. A 390 px mobile view had no page overflow.
-
-## M5: Results and Method pages
-
-T6 passed on regenerated JSON. The named CSV and BED fixtures reproduce the main region metrics and the applicable per-chromosome, boundary and length results in Tables 5–8 and S3/S6/S7/S8.
-
-- Neural loose boundaries: 4,049 pairs, medians +10/−6 bp, and 2,593 pairs within 100 bp at both ends.
-- Compact derived values: 3,955 pairs, +18/−14 bp, and 2,553 within 100 bp.
-- Independent held-out window metrics matched the Compact row of Table 2.
-- Entries that exist only in the PDF keep their table source, including the unreported Compact Brier value.
-
-## M6: local deployment handoff
-
-The owner will create the GitHub repo, push the commit and apply the Render Blueprint. The live T8 smoke test, cold-start timing and free-instance benchmarks are waiting for the owner's deployment. Instructions and the smoke runner are in the repo.
-
-Pre-commit checks passed all 32 tests. The HTTPX test-client deprecation was the only warning. The local smoke runner got health and config successfully and matched all four examples. On this local Windows machine, the 100 kb and 500 kb examples reported server times of 300 ms and 1,231 ms. Live Render T8 is still pending.
+The local suite passed 33 tests. The HTTP smoke check matched all four built-in examples, including full-precision region scores. Local Chrome checks covered desktop and mobile layouts, theme switching, uploads, record selection, skipped windows, sorting, region selection, JSON, CSV and BED downloads, benchmark charts and the manuscript citation. The remote service was outside the local verification.

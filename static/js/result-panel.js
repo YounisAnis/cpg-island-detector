@@ -1,3 +1,4 @@
+import {sequenceCopies} from "./fasta.js";
 import {download} from "./download.js";
 import {regionTable} from "./table.js";
 import {renderTrack} from "./track.js";
@@ -54,31 +55,13 @@ const template = `
     <div id="regions"></div>
     <p id="region-selection" role="status"></p>
   </section>
-  <div class="result-actions"><div><h3>Export results</h3><p>JSON includes every record and window score. CSV and BED contain the predicted regions.</p></div>
+  <div class="result-actions"><div><h3>Export results</h3><p>JSON includes all records and scores. Skipped windows have null scores. CSV and BED use record-relative coordinates. The BED score is the mean hit score scaled to 0–1000 and rounded.</p></div>
     <div class="buttons"><button id="copy-result" type="button">Copy JSON</button><button data-export="json" type="button">Download JSON</button><button data-export="csv" type="button">CSV</button><button data-export="bed" type="button">BED</button></div>
     <p id="copy-status" role="status"></p></div>
   <aside class="reading-guide"><h3>How to read this result</h3><p id="reading-tip"></p></aside>
   <p class="result-disclaimer">For research use only. Predictions depend on the training data and are unsuitable for clinical decisions.</p>`;
 
 // Mirror the accepted FASTA line breaks for the display copy. The submitted text goes to the API verbatim.
-function sequenceCopies(input) {
-  const compact = text => text.replace(/[\s\u001c-\u001f\u0085]/gu, "");
-  const text = input.replace(/^[\s\u001c-\u001f\u0085]+|[\s\u001c-\u001f\u0085]+$/gu, "");
-  if (!text.startsWith(">")) return [compact(text)];
-  const copies = [];
-  let chunks = [];
-  for (const line of text.split(/\r\n|[\n\r\v\f\u001c-\u001e\u0085\u2028\u2029]/u)) {
-    if (/^[\s\u001c-\u001f\u0085]*>/u.test(line)) {
-      if (chunks.length) copies.push(chunks.join(""));
-      chunks = [];
-    } else {
-      chunks.push(compact(line));
-    }
-  }
-  copies.push(chunks.join(""));
-  return copies;
-}
-
 function verdict(record, p) {
   const minimum = p.min_region_length;
   if (!record.windows.scored) return ["unscored", "?", "No score", "No windows could be scored",

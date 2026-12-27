@@ -1,6 +1,8 @@
 from concurrent.futures import ThreadPoolExecutor
+import json
 from threading import Event
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
@@ -94,3 +96,18 @@ def test_internal_error_shape(client, monkeypatch):
     r = client.post("/api/v1/detect", json={"input": DNA})
     assert r.status_code == 500 and r.json()["error"]["code"] == "internal_error"
     assert "private stack details" not in r.text
+
+
+def test_record_relative_calls_and_exact_scores(client):
+    examples = json.loads((cfg.ROOT / "static/data/examples.json").read_text(encoding="utf-8"))
+    example = next(e for e in examples if len(e["sequence"]) == 100_000)
+    payload = ">masked\n" + "N" * 200 + "\n>patch\n" + example["sequence"].lower()
+    response = client.post("/api/v1/detect", json={"input": payload})
+    masked, patch = response.json()["records"]
+    assert masked["regions"] == [] and masked["scores"]["values"] == [None]
+    assert patch["id"] == "patch" and patch["ambiguous_bases"] == 0
+    assert patch["regions"] == [{k: v for k, v in region.items() if k != "id"}
+                                for region in example["expected_regions"]]
+    scores = np.asarray(patch["scores"]["values"])
+    np.testing.assert_array_equal(scores, scores.astype(np.float32))
+    assert patch["windows"]["hit"] == int((scores >= cfg.THRESHOLD).sum())

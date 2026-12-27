@@ -49,7 +49,7 @@
       <article>
         <svg class="icon" aria-hidden="true"><use href="/icons.svg#signal"></use></svg>
         <h3>Score each window</h3>
-        <p>Compact LightGBM uses dinucleotide and trinucleotide frequencies, GC content and the observed-to-expected CpG ratio. <span id="hit-method">The model score determines whether a window is a hit.</span></p>
+        <p>Compact LightGBM uses 82 features including 16 dinucleotide frequencies, 64 trinucleotide frequencies, GC content and the observed-to-expected CpG ratio. <span id="hit-method">The model score determines whether a window is a hit.</span></p>
       </article>
       <article>
         <svg class="icon" aria-hidden="true"><use href="/icons.svg#regions"></use></svg>
@@ -68,7 +68,7 @@
       </details>
       <details>
         <summary>Which example should I start with?</summary>
-        <p>Select the chromosome 21, 100 kb example and run detection. Select a reported region to see it on the track. The two 200 bp examples each illustrate a single window score.</p>
+        <p>Select the chromosome 21, 100 kb example and run detection. Select a reported region to see it on the track. The positive and negative labels on the 200 bp examples refer to the test dataset. Each example shows one window score and cannot form a region by itself.</p>
       </details>
       <details>
         <summary>How are ambiguous bases handled?</summary>
@@ -92,9 +92,9 @@
 
   <section class="panel prose" aria-labelledby="benchmark-title">
     <h2 id="benchmark-title">What the benchmark supports</h2>
-    <p>The study compared predicted regions with the UCSC <i>cpgIslandExt</i> annotation on human hg38. Strict region F1 favoured Compact LightGBM, the live detector. The neural model recovered more short reference islands. Reported boundary errors apply to predictions paired with an annotated region.</p>
-    <p>A window score is a model output. The study reports neural dense-scan calibration in Supplement S5. It provides no such calibration for Compact LightGBM. An uploaded sequence alone supplies no reference labels for measuring accuracy or DNA methylation data.</p>
-    <p>Performance on other species or assemblies remains unvalidated. Scanning the reverse complement can give different predictions. The study did not establish test-set independence during development, and the training details for the main neural checkpoint are incomplete.</p>
+    <p>The study used human hg38 chromosomes 1–16 for training, 17–18 for validation and 19–22 for testing. Against the UCSC <i>cpgIslandExt</i> computational annotation, Compact LightGBM had higher pooled strict region F1 and Neural8 had higher pooled recall. Boundary errors describe matched regions only.</p>
+    <p>Supplementary Table S5 reports dense-scan calibration for Neural8 only. The live score has no established interpretation as a calibrated probability. A sequence alone cannot establish prediction accuracy, boundary error or methylation status.</p>
+    <p>Earlier exposure to the test chromosomes limits interpretation to a retrospective benchmark. Training records for the primary neural checkpoint are incomplete. Other assemblies and species remain unvalidated. Scanning the reverse complement can change predictions.</p>
     <p class="note">For research use only. Predictions depend on the training data and do not provide clinical advice.</p>
   </section>
 
@@ -104,7 +104,7 @@
   </section>
   <section class="panel prose" aria-labelledby="cite-title" id="citation" hidden>
     <h2 id="cite-title">Cite this tool</h2>
-    <p>Project manuscript</p>
+    <p>Manuscript submitted to <i>Genes</i></p>
     <p id="paper-citation"></p>
   </section>
 </main>

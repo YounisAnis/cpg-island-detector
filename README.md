@@ -1,6 +1,6 @@
 # CpG Island Detector
 
-A FastAPI and vanilla JavaScript research demo for forward-strand CpG island detection on DNA or FASTA records. Compact LightGBM scores each eligible window. The detector returns record-relative, zero-based, half-open regions and a score track. Scores are model outputs. The Results page compares the paper's two primary models and labels Compact-specific derived statistics.
+A FastAPI and vanilla JavaScript research demo for forward-strand CpG island detection on DNA or FASTA records. Compact LightGBM scores each eligible window. The detector returns record-relative, zero-based, half-open regions and a score track. Scores are model outputs. The Benchmarks page reports selected results from the submitted manuscript. Only Compact LightGBM runs on user input.
 
 ## Research Dataset and Evaluation
 
@@ -39,33 +39,23 @@ python -m pytest -x tests/test_model_parity.py::test_t1_exact_float32_scores
 python -m pytest -x
 ```
 
-Run the complete suite after T1 passes. T1 requires exact float32 equality for all 51,502 predictions. T5 scans a real 5 Mb chr21 fixture independently of the API input cap. T6 recomputes region matching and checks the static artifacts against table-tagged PDF data. The selected fixture source paths and hashes are in [DATA_MANIFEST.md](docs/DATA_MANIFEST.md). Decisions and test results are in [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) and [PARITY_REPORT.md](docs/PARITY_REPORT.md).
+The tests compare all 51,502 balanced test scores exactly, scan a 5 Mb chromosome 21 interval and independently reconstruct region matches from the saved predictions and reference BED. The static data checks use the submitted manuscript and supplementary table numbers. See the [data manifest](docs/DATA_MANIFEST.md) for source paths and hashes.
 
-To rebuild the committed static data from the fixtures:
+Rebuild the static data from the fixtures with these commands.
 
 ```sh
 python scripts/make_examples.py
 python scripts/build_results_json.py
 ```
 
-## Deploy from your GitHub account
+## Existing Render deployment
 
-1. Create an empty GitHub repository under the account and visibility you intend to use.
-2. From this local repository, add its HTTPS URL as the remote and push the local main branch.
+The repository includes the existing Render blueprint. The configured service starts Uvicorn with `app.main:app` and checks `/api/v1/health`. Request limits are 500,000 bases, 10 records and 1,048,576 body bytes. The scoring time budget is 25 seconds.
 
-   ```sh
-   git remote add origin YOUR_GITHUB_REPOSITORY_URL
-   git push -u origin main
-   ```
+After deployment, check the model digest and all four example responses against this checkout.
 
-3. In Render, choose **New → Blueprint**, connect that repository, choose the main branch, and review the root render.yaml. It specifies a single free Python web service in Singapore. Confirm the region before creating the service.
-4. Apply the Blueprint. In the build and service logs, check dependency installation and the startup message `model loaded, sha256 ok`. The health check is `/api/v1/health`.
-5. From the repository root, run the smoke test with the service URL from Render.
+```sh
+python scripts/smoke.py https://cpg-island-detector.onrender.com
+```
 
-   ```sh
-   python scripts/smoke.py YOUR_RENDER_SERVICE_URL
-   ```
-
-6. The runner checks the local model digest against the deployed API and compares each real example's returned regions with its expected intervals, hit counts and scores. It prints server and round-trip timing for the 100 kb and 500 kb examples. To measure cold start, allow the free service to idle for 15 minutes and run the script before opening the site again. Record Render measurements separately from local timings.
-
-The configured caps are 500,000 bases, 10 records, 1,048,576 HTTP body bytes and 25 seconds. The model card documents the export and scope. [Render Blueprint reference](https://render.com/docs/blueprint-spec) · [Free service behaviour](https://render.com/docs/free)
+See the [model card](model/MODEL_CARD.md), [scientific audit](docs/SCIENTIFIC_AUDIT.md), [interface notes](docs/INTERFACE.md) and [verification report](docs/PARITY_REPORT.md).

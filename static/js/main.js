@@ -25,11 +25,15 @@ function update() {
   byId("counter").textContent = limit === undefined
     ? `${total.toLocaleString()} bases`
     : `${total.toLocaleString()} / ${limit.toLocaleString()} bases`;
-  run.disabled = !config || Boolean(active) || readingFile || !total || total > limit;
+  const tooMany = config && sizes.length > config.limits.max_records;
+  const tooShort = config && sizes.some(size => size < config.limits.min_bases);
+  run.disabled = !config || Boolean(active) || readingFile || !total || total > limit || tooMany || tooShort;
   if (active || !config) return;
   if (total > limit) {
     status("error", `Shorten the input to ${limit.toLocaleString()} total bases or split it into separate runs.`);
-  } else if (limit && total && sizes.some(size => size < config.limits.min_bases)) {
+  } else if (tooMany) {
+    status("error", `Submit up to ${config.limits.max_records} records at a time.`);
+  } else if (total && tooShort) {
     status("idle", `Each record needs at least ${config.limits.min_bases} bases to form a complete window.`);
   }
 }
@@ -66,6 +70,10 @@ byId("clear").addEventListener("click", () => {
 byId("file").addEventListener("change", event => {
   const file = event.target.files[0];
   if (!file) return;
+  event.target.value = "";
+  input.value = "";
+  exampleName = "";
+  markExample(null);
   changed();
   const token = version;
   if (config && file.size > config.limits.max_body_bytes) {
@@ -79,8 +87,6 @@ byId("file").addEventListener("change", event => {
   reader.onload = () => {
     if (token !== version) return;
     input.value = reader.result;
-    exampleName = "";
-    markExample(null);
     changed();
   };
   reader.onerror = () => {
@@ -169,7 +175,7 @@ async function loadExamples() {
 
 async function wake() {
   const timer = setTimeout(() => {
-    status("waking", "Waiting for the server. A sleeping instance can take about one minute to start.");
+    status("waking", "Waiting for the server. A sleeping instance may take longer to start.");
     connection.textContent = "Waiting for server";
   }, 5000);
   let first = true;

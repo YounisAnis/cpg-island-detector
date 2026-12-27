@@ -1,5 +1,6 @@
-"""Locked scan and model parameters from the implementation plan."""
+"""Locked scan and model parameters from Table 3 and the hg38 scan protocol."""
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +17,6 @@ MAX_AMBIGUOUS = 0.10
 BATCH_SIZE = 2000
 
 # Deployment limits. The scientific parameters above are fixed.
-import os
 
 MAX_BASES = int(os.getenv("MAX_BASES", "500000"))
 MAX_RECORDS = int(os.getenv("MAX_RECORDS", "10"))

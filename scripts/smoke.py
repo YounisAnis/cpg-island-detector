@@ -39,7 +39,7 @@ def smoke(base):
             for field in ("start", "end", "length", "n_windows"):
                 assert region[field] == expected[field]
             for field in ("score_mean", "score_max"):
-                assert abs(region[field] - expected[field]) <= 1e-5
+                assert region[field] == expected[field]
         print(f"{example['name']}: {len(record['regions'])} regions, "
               f"server {data['timing_ms']['total']} ms, wall {elapsed:.3f} s")
 

@@ -54,8 +54,6 @@ def detect(booster, payload):
         item = scan_record(booster, record, payload.include_scores, deadline)
         for region in item["regions"]:
             region.pop("id")
-            for key in ("score_mean", "score_max"):
-                region[key] = round(region[key], 6)
         output.append(item)
     return dict(model=cfg.MODEL_INFO, parameters=cfg.PARAMETERS, records=output,
                 timing_ms={"total": round((monotonic() - begin) * 1000)})

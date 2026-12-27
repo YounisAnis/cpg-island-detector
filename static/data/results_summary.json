@@ -1,8 +1,8 @@
 {
   "tables": {
     "Table 2": {
-      "document": "paper.pdf",
-      "page": 11,
+      "document": "main.pdf",
+      "page": 10,
       "columns": [
         "Model",
         "F1",
@@ -56,8 +56,8 @@
       ]
     },
     "Table 3": {
-      "document": "paper.pdf",
-      "page": 11,
+      "document": "main.pdf",
+      "page": 10,
       "columns": [
         "Model",
         "Strict F1",
@@ -66,7 +66,7 @@
       ],
       "rows": [
         [
-          "Neural detector",
+          "Neural8",
           0.723,
           0.813,
           0.886
@@ -85,38 +85,11 @@
         "threshold": 0.99,
         "min_region_length": 150,
         "merge_gap": 100
-      },
-      "preliminary": [
-        {
-          "geometry": "Span",
-          "strict_f1": 0.645,
-          "loose_f1": 0.808,
-          "loose_recall": 0.909,
-          "median_iou": 0.685
-        },
-        {
-          "geometry": "Centre",
-          "strict_f1": 0.672,
-          "loose_f1": 0.789,
-          "loose_recall": 0.755,
-          "median_iou": 0.835
-        },
-        {
-          "geometry": "Offset",
-          "strict_f1": 0.668,
-          "loose_f1": 0.784,
-          "loose_recall": 0.725,
-          "median_iou": 0.836
-        }
-      ],
-      "preliminary_settings": {
-        "threshold": 0.97,
-        "min_length": 400
       }
     },
-    "Table 5": {
-      "document": "paper.pdf",
-      "page": 13,
+    "Table 4": {
+      "document": "main.pdf",
+      "page": 11,
       "columns": [
         "Method",
         "Strict P",
@@ -137,211 +110,26 @@
           0.82
         ],
         [
-          "Neural detector",
+          "Neural8",
           0.651,
           0.785,
           0.712,
           0.742,
           0.895,
           0.811
-        ],
-        [
-          "Takai-Jones, tuned compositional rule",
-          0.608,
-          0.711,
-          0.656,
-          0.723,
-          0.845,
-          0.779
-        ],
-        [
-          "Gardiner-Garden, tuned compositional rule",
-          0.523,
-          0.695,
-          0.597,
-          0.627,
-          0.834,
-          0.716
-        ],
-        [
-          "Takai-Jones, published thresholds",
-          0.642,
-          0.549,
-          0.592,
-          0.779,
-          0.667,
-          0.719
-        ],
-        [
-          "In-house Gaussian HMM, fully-inside labels",
-          0.34,
-          0.544,
-          0.418,
-          0.533,
-          0.854,
-          0.656
-        ],
-        [
-          "In-house Gaussian HMM, centre labels",
-          0.295,
-          0.513,
-          0.375,
-          0.494,
-          0.858,
-          0.627
-        ],
-        [
-          "In-house distance clustering",
-          0.282,
-          0.387,
-          0.326,
-          0.474,
-          0.65,
-          0.548
-        ],
-        [
-          "Gardiner-Garden, published thresholdsa",
-          0.1,
-          0.711,
-          0.176,
-          0.136,
-          0.962,
-          0.238
         ]
       ]
     },
-    "Table 6": {
-      "document": "paper.pdf",
-      "page": 13,
-      "columns": [
-        "Overlap",
-        "Neural TP",
-        "Neural FP",
-        "Neural FN",
-        "Neural F1",
-        "Compact TP",
-        "Compact FP",
-        "Compact FN",
-        "Compact F1"
-      ],
-      "rows": [
-        [
-          "IoU ≥ 0.50",
-          3552,
-          1907,
-          970,
-          0.712,
-          3483,
-          1638,
-          1039,
-          0.722
-        ],
-        [
-          "Any overlap",
-          4049,
-          1410,
-          473,
-          0.811,
-          3955,
-          1166,
-          567,
-          0.82
-        ],
-        [
-          "IoU ≥ 0.75",
-          2425,
-          3034,
-          2097,
-          0.486,
-          2372,
-          2749,
-          2150,
-          0.492
-        ]
-      ]
-    },
-    "Table S6": {
-      "document": "supplementary.pdf",
-      "page": 4,
-      "columns": [
-        "Overlap",
-        "Neural TP",
-        "Neural FP",
-        "Neural FN",
-        "Neural F1",
-        "Compact TP",
-        "Compact FP",
-        "Compact FN",
-        "Compact F1"
-      ],
-      "rows": [
-        [
-          "IoU ≥ 0.50",
-          3552,
-          1907,
-          970,
-          0.712,
-          3483,
-          1638,
-          1039,
-          0.722
-        ],
-        [
-          "Any overlap",
-          4049,
-          1410,
-          473,
-          0.811,
-          3955,
-          1166,
-          567,
-          0.82
-        ],
-        [
-          "IoU ≥ 0.10",
-          4047,
-          1412,
-          475,
-          0.811,
-          3953,
-          1168,
-          569,
-          0.82
-        ],
-        [
-          "IoU ≥ 0.25",
-          3973,
-          1486,
-          549,
-          0.796,
-          3875,
-          1246,
-          647,
-          0.804
-        ],
-        [
-          "IoU ≥ 0.75",
-          2425,
-          3034,
-          2097,
-          0.486,
-          2372,
-          2749,
-          2150,
-          0.492
-        ]
-      ]
-    },
-    "Table 7": {
-      "document": "paper.pdf",
-      "page": 14,
+    "Table 5": {
+      "document": "main.pdf",
+      "page": 12,
       "columns": [
         "Matching",
         "Chromosome",
         "Islands",
-        "Neural P",
-        "Neural R",
-        "Neural F1",
+        "Neural8 P",
+        "Neural8 R",
+        "Neural8 F1",
         "Compact P",
         "Compact R",
         "Compact F1"
@@ -481,48 +269,13 @@
         ]
       ]
     },
-    "Table 8": {
-      "document": "paper.pdf",
-      "page": 14,
-      "columns": [
-        "Quantity",
-        "Value"
-      ],
-      "rows": [
-        [
-          "Matched prediction–reference pairs",
-          4049
-        ],
-        [
-          "Median signed start error",
-          10
-        ],
-        [
-          "Median signed end error",
-          -6
-        ],
-        [
-          "Median absolute error at each end",
-          47
-        ]
-      ],
-      "adjacent_text": {
-        "tolerance": 100,
-        "both_within": 2593,
-        "pairs": 4049,
-        "pair_percent": 64,
-        "islands": 4522,
-        "both_within_all": 2593,
-        "all_percent": 57.3
-      }
-    },
     "Table S3": {
-      "document": "supplementary.pdf",
+      "document": "Supplementary.pdf",
       "page": 3,
       "columns": [
         "Overlap",
-        "Neural greedy",
-        "Neural maximum",
+        "Neural8 greedy",
+        "Neural8 maximum",
         "Compact greedy",
         "Compact maximum"
       ],
@@ -564,205 +317,80 @@
         ]
       ]
     },
-    "Table S4": {
-      "document": "supplementary.pdf",
-      "page": 3,
-      "columns": [
-        "Chromosome",
-        "Positive %",
-        "TP",
-        "FP",
-        "FN",
-        "Precision",
-        "Recall",
-        "AP"
-      ],
-      "rows": [
-        [
-          "chr19",
-          3.691,
-          31049,
-          8674,
-          12096,
-          0.782,
-          0.72,
-          0.821
-        ],
-        [
-          "chr20",
-          1.275,
-          12262,
-          2885,
-          4038,
-          0.81,
-          0.752,
-          0.849
-        ],
-        [
-          "chr21",
-          1.087,
-          6373,
-          2984,
-          2343,
-          0.681,
-          0.731,
-          0.699
-        ],
-        [
-          "chr22",
-          1.884,
-          11116,
-          2655,
-          3636,
-          0.807,
-          0.754,
-          0.84
-        ]
-      ]
-    },
-    "Table S5": {
-      "document": "supplementary.pdf",
-      "page": 3,
-      "columns": [
-        "Score interval",
-        "Windows",
-        "Mean score",
-        "Observed positive fraction"
-      ],
-      "rows": [
-        [
-          "[0.0, 0.1)",
-          3627562,
-          0.005,
-          0.0
-        ],
-        [
-          "[0.1, 0.2)",
-          87723,
-          0.143,
-          0.009
-        ],
-        [
-          "[0.2, 0.3)",
-          46530,
-          0.246,
-          0.016
-        ],
-        [
-          "[0.3, 0.4)",
-          31875,
-          0.347,
-          0.022
-        ],
-        [
-          "[0.4, 0.5)",
-          23951,
-          0.448,
-          0.031
-        ],
-        [
-          "[0.5, 0.6)",
-          20552,
-          0.549,
-          0.038
-        ],
-        [
-          "[0.6, 0.7)",
-          19197,
-          0.65,
-          0.052
-        ],
-        [
-          "[0.7, 0.8)",
-          20440,
-          0.751,
-          0.071
-        ],
-        [
-          "[0.8, 0.9)",
-          25723,
-          0.853,
-          0.101
-        ],
-        [
-          "[0.9, 1.0]",
-          128595,
-          0.982,
-          0.565
-        ]
-      ]
-    },
-    "Table S7": {
-      "document": "supplementary.pdf",
+    "Table S6": {
+      "document": "Supplementary.pdf",
       "page": 4,
       "columns": [
-        "Chromosome",
-        "Neural P",
-        "Neural R",
-        "Neural F1",
-        "Compact P",
-        "Compact R",
+        "Overlap",
+        "Neural8 TP",
+        "Neural8 FP",
+        "Neural8 FN",
+        "Neural8 F1",
+        "Compact TP",
+        "Compact FP",
+        "Compact FN",
         "Compact F1"
       ],
       "rows": [
         [
-          "chr19",
-          0.648,
-          0.779,
-          0.708,
-          0.676,
-          0.768,
-          0.719
-        ],
-        [
-          "chr20",
-          0.679,
-          0.796,
-          0.733,
-          0.699,
-          0.783,
-          0.739
-        ],
-        [
-          "chr21",
-          0.552,
-          0.729,
-          0.628,
-          0.603,
-          0.709,
-          0.652
-        ],
-        [
-          "chr22",
-          0.694,
-          0.829,
-          0.755,
-          0.723,
-          0.799,
-          0.759
-        ],
-        [
-          "Macro",
-          0.643,
-          0.783,
-          0.706,
-          0.675,
-          0.765,
-          0.717
-        ],
-        [
-          "Pooled",
-          0.651,
-          0.785,
+          "IoU ≥ 0.50",
+          3552,
+          1907,
+          970,
           0.712,
-          0.68,
-          0.77,
+          3483,
+          1638,
+          1039,
           0.722
+        ],
+        [
+          "Any overlap",
+          4049,
+          1410,
+          473,
+          0.811,
+          3955,
+          1166,
+          567,
+          0.82
+        ],
+        [
+          "IoU ≥ 0.10",
+          4047,
+          1412,
+          475,
+          0.811,
+          3953,
+          1168,
+          569,
+          0.82
+        ],
+        [
+          "IoU ≥ 0.25",
+          3973,
+          1486,
+          549,
+          0.796,
+          3875,
+          1246,
+          647,
+          0.804
+        ],
+        [
+          "IoU ≥ 0.75",
+          2425,
+          3034,
+          2097,
+          0.486,
+          2372,
+          2749,
+          2150,
+          0.492
         ]
       ]
     },
     "Table S8": {
-      "document": "supplementary.pdf",
+      "document": "Supplementary.pdf",
       "page": 4,
       "columns": [
         "Length",
@@ -802,10 +430,133 @@
           1.0
         ]
       ]
+    },
+    "Table 6": {
+      "document": "main.pdf",
+      "page": 12,
+      "columns": [
+        "Model",
+        "Endpoint",
+        "Pairs",
+        "Signed median",
+        "Median absolute",
+        "Q1",
+        "Q3",
+        "P90"
+      ],
+      "rows": [
+        [
+          "Neural8",
+          "start",
+          4049,
+          10,
+          47,
+          21,
+          87,
+          236
+        ],
+        [
+          "Neural8",
+          "end",
+          4049,
+          -6,
+          47,
+          22,
+          85,
+          231
+        ],
+        [
+          "Compact LightGBM",
+          "start",
+          3955,
+          18,
+          47,
+          22,
+          88,
+          225.2
+        ],
+        [
+          "Compact LightGBM",
+          "end",
+          3955,
+          -14,
+          46,
+          21,
+          86,
+          209
+        ]
+      ]
+    },
+    "Table S13": {
+      "document": "Supplementary.pdf",
+      "page": 8,
+      "columns": [
+        "Tolerance (bp)",
+        "Neural8",
+        "Compact LightGBM"
+      ],
+      "rows": [
+        [
+          25,
+          343,
+          331
+        ],
+        [
+          50,
+          1174,
+          1116
+        ],
+        [
+          100,
+          2593,
+          2553
+        ],
+        [
+          200,
+          3171,
+          3147
+        ]
+      ]
+    },
+    "Table S14": {
+      "document": "Supplementary.pdf",
+      "page": 9,
+      "columns": [
+        "Tolerance (bp)",
+        "Common",
+        "Neural8",
+        "Compact LightGBM"
+      ],
+      "rows": [
+        [
+          25,
+          3875,
+          336,
+          327
+        ],
+        [
+          50,
+          3875,
+          1144,
+          1098
+        ],
+        [
+          100,
+          3875,
+          2479,
+          2499
+        ],
+        [
+          200,
+          3875,
+          3023,
+          3080
+        ]
+      ]
     }
   },
   "models": {
-    "Neural": {
+    "Neural8": {
       "predictions": 5459,
       "islands": 4522,
       "cutoffs": {
@@ -973,44 +724,29 @@
           47.0,
           47.0
         ],
-        "within": 2593,
-        "pair_percent": 64.0405038281057,
-        "all_percent": 57.34188412206988
-      },
-      "length": [
-        {
-          "label": "<250",
-          "islands": 614,
-          "recovered": 349,
-          "recall": 0.5684039087947883
-        },
-        {
-          "label": "250–349",
-          "islands": 864,
-          "recovered": 699,
-          "recall": 0.8090277777777778
-        },
-        {
-          "label": "350–499",
-          "islands": 757,
-          "recovered": 722,
-          "recall": 0.9537648612945839
-        },
-        {
-          "label": "500–999",
-          "islands": 1379,
-          "recovered": 1371,
-          "recall": 0.994198694706309
-        },
-        {
-          "label": "≥1000",
-          "islands": 908,
-          "recovered": 908,
-          "recall": 1.0
+        "quantiles": [
+          [
+            21.0,
+            22.0
+          ],
+          [
+            87.0,
+            85.0
+          ],
+          [
+            236.0,
+            231.0
+          ]
+        ],
+        "within": {
+          "25": 343,
+          "50": 1174,
+          "100": 2593,
+          "200": 3171
         }
-      ]
+      }
     },
-    "Compact": {
+    "Compact LightGBM": {
       "predictions": 5121,
       "islands": 4522,
       "cutoffs": {
@@ -1178,44 +914,89 @@
           47.0,
           46.0
         ],
-        "within": 2553,
-        "pair_percent": 64.551201011378,
-        "all_percent": 56.45731977001327
-      },
-      "length": [
-        {
-          "label": "<250",
-          "islands": 614,
-          "recovered": 317,
-          "recall": 0.5162866449511401
-        },
-        {
-          "label": "250–349",
-          "islands": 864,
-          "recovered": 648,
-          "recall": 0.75
-        },
-        {
-          "label": "350–499",
-          "islands": 757,
-          "recovered": 717,
-          "recall": 0.9471598414795245
-        },
-        {
-          "label": "500–999",
-          "islands": 1379,
-          "recovered": 1366,
-          "recall": 0.990572878897752
-        },
-        {
-          "label": "≥1000",
-          "islands": 908,
-          "recovered": 907,
-          "recall": 0.998898678414097
+        "quantiles": [
+          [
+            22.0,
+            21.0
+          ],
+          [
+            88.0,
+            86.0
+          ],
+          [
+            225.19999999999982,
+            209.0
+          ]
+        ],
+        "within": {
+          "25": 331,
+          "50": 1116,
+          "100": 2553,
+          "200": 3147
         }
-      ]
+      }
     }
   },
+  "paired": {
+    "Neural8": {
+      "pairs": 3875,
+      "absolute": [
+        46.0,
+        46.0
+      ],
+      "within": {
+        "25": 336,
+        "50": 1144,
+        "100": 2479,
+        "200": 3023
+      }
+    },
+    "Compact LightGBM": {
+      "pairs": 3875,
+      "absolute": [
+        47.0,
+        46.0
+      ],
+      "within": {
+        "25": 327,
+        "50": 1098,
+        "100": 2499,
+        "200": 3080
+      }
+    }
+  },
+  "length": [
+    {
+      "label": "<250",
+      "islands": 614,
+      "recovered": 349,
+      "recall": 0.5684039087947883
+    },
+    {
+      "label": "250–349",
+      "islands": 864,
+      "recovered": 699,
+      "recall": 0.8090277777777778
+    },
+    {
+      "label": "350–499",
+      "islands": 757,
+      "recovered": 722,
+      "recall": 0.9537648612945839
+    },
+    {
+      "label": "500–999",
+      "islands": 1379,
+      "recovered": 1371,
+      "recall": 0.994198694706309
+    },
+    {
+      "label": "≥1000",
+      "islands": 908,
+      "recovered": 908,
+      "recall": 1.0
+    }
+  ],
   "balanced_compact": {
     "f1": 0.9790293588975434,
     "mcc": 0.9580272023909499,
@@ -1231,6 +1012,5 @@
     "geometry": "center",
     "coordinates": "0-based half-open",
     "strand": "forward only"
-  },
-  "derived_label": "derived from supplied files"
+  }
 }
