@@ -2,6 +2,24 @@
 
 A FastAPI and vanilla JavaScript research demo for forward-strand CpG island detection on DNA or FASTA records. Compact LightGBM scores each eligible window. The detector returns record-relative, zero-based, half-open regions and a score track. Scores are model outputs. The Results page compares the paper's two primary models and labels Compact-specific derived statistics.
 
+## Research Dataset and Evaluation
+
+The research dataset, trained models, experimental configurations,
+source code and evaluation results accompanying the manuscript
+are available in the following repository.
+
+**Chromosome-Wide Recovery and Boundary Evaluation of Human
+CpG Island Annotations Using Machine Learning**
+
+- [Research Dataset Repository](https://github.com/YounisAnis/cpg-island-region-benchmark)
+- [Download Complete Dataset (v1.1.0)](https://github.com/YounisAnis/cpg-island-region-benchmark/releases/tag/v1.1.0)
+- [Download Evaluation Results](https://github.com/YounisAnis/cpg-island-region-benchmark/releases/download/v1.1.0/07_Evaluation.zip)
+
+The research collection includes the human reference genome
+(hg38), CpG island annotations, labelled sequence windows,
+trained models, chromosome-wide predictions, boundary evaluation
+and results from 27 controlled training experiments.
+
 ## Run locally
 
 Use Python 3.13. Create a virtual environment, activate it, then run the following from the repository root.
